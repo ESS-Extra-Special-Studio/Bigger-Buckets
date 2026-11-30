@@ -20,8 +20,12 @@ end
 
 local HELD = "/Game/Gameplay/Character/Player/Equipment/Held/Bucket/"
 
+-- Base-game containers first (indices 1-5). Adamant/Rune load with their
+-- region plugins. Large Compost Bucket (ITEM_Bucket_Compost_Big) was added
+-- in Eye on Ashenfall 1.0.1; vanilla Capacity 300.
 local ITEMS = {
     { path = HELD .. "ITEM_Bucket_Compost.ITEM_Bucket_Compost", group = "compost_bucket" },
+    { path = HELD .. "ITEM_Bucket_Compost_Big.ITEM_Bucket_Compost_Big", group = "compost_bucket" },
     { path = HELD .. "ITEM_WateringCan_Wood.ITEM_WateringCan_Wood", group = "watering_cans" },
     { path = HELD .. "ITEM_WateringCan_Bronze.ITEM_WateringCan_Bronze", group = "watering_cans" },
     { path = HELD .. "ITEM_WateringCan_Steel.ITEM_WateringCan_Steel", group = "watering_cans" },
@@ -147,12 +151,14 @@ local function list_others()
     listedOthers = true
 end
 
+local BASE_COUNT = 5
+
 local function tick()
     local baseFound = 0
     for i, item in ipairs(ITEMS) do
-        if apply(item) and i <= 4 then baseFound = baseFound + 1 end
+        if apply(item) and i <= BASE_COUNT then baseFound = baseFound + 1 end
     end
-    if not listedOthers and baseFound == 4 then list_others() end
+    if not listedOthers and baseFound == BASE_COUNT then list_others() end
 end
 
 local run = ExecuteInGameThread or function(fn) fn() end

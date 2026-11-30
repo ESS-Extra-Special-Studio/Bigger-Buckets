@@ -11,13 +11,14 @@ Default: everything holds 3 times as much.
 | Container | Vanilla | Bigger Buckets (x3) |
 |-----------|--------:|--------------------:|
 | Compost Bucket | 150 | 450 |
+| Large Compost Bucket | 300 | 900 |
 | Wooden Watering Can | 200 | 600 |
 | Bronze Watering Can | 250 | 750 |
 | Steel Watering Can | 300 | 900 |
 | Adamant Watering Can | 350 | 1050 |
 | Rune Watering Can | 400 | 1200 |
 
-Vanilla numbers are the `Capacity` values in the game's own item data for Steam build 25632050.
+Vanilla numbers are the `Capacity` values in the game's own item data for Steam build 26658295 (Eye on Ashenfall). The Large Compost Bucket was added in 1.0.1.
 
 Players count about 3 plots per Compost Bucket fill, which makes a plot about 50 compost. At x3 the bucket covers about 9 plots, a whole 3x3 bed. The watering cans scale the same way. The game does not show the per-plot amount, so treat plot counts as approximate.
 
@@ -51,7 +52,7 @@ To check that it loaded, look in `RSDragonwilds\Binaries\Win64\ue4ss\UE4SS.log` 
 
 `[Bigger Buckets] Loaded 1.0.0`
 
-followed by one `Capacity 150 -> 450` style line per container a few seconds later, at the main menu.
+followed by one `Capacity 150 -> 450` style line per container a few seconds later, at the main menu (including `ITEM_Bucket_Compost_Big` at `300 -> 900`).
 
 ## Multiplayer
 
